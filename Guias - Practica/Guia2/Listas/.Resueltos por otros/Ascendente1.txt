@@ -1,0 +1,157 @@
+void ascendente1MG(list<int> &L, list<list<int>> &LL){
+list<int> sublista;
+auto it = L.begin();
+
+/// que pasa si L es vacía?
+if L.empty() return;
+
+sublista.push_back(*it); 
+it++;
+
+while(it != L.end()){
+if(*it > sublista.back()){
+sublista.push_back(*it);
+}else{
+LL.push_back(sublista);
+sublista.clear();
+sublista.push_back(*it);
+}
+it++;
+}
+LL.push_back(sublista);
+}
+[19:49, 29/8/2024] Fran M: AED LISTAS - 7) ascendente1
+[19:50, 29/8/2024] Fran M: #include <iostream>
+#include <list>
+
+using namespace std;
+	
+void show_list(list<int>& L){
+	cout<<"(";
+	for(auto it = L.begin();it!=L.end();it++){
+		cout<<*it<<" ";		
+	}
+	cout<<")"<<endl;
+}
+			
+bool menor(int x, int y){
+	return true;
+}
+
+bool mayor(int x, int y){
+	return true;
+}
+	
+bool distance(int x,int y){
+	return true;
+}
+		
+void ordena(list<int> &L, bool (*f)(int,int)){	
+}
+			
+int main() {
+			
+	cout<<endl<<"Lista: "<<endl;
+	list<int> L2 = {1, 2, 3, -2, 4, -7, 7, -5, 6, 9};
+	show_list(L2);
+	
+	cout<<endl<<"Ordenamientos: (menor)"<<endl;
+	ordena(L2,menor);
+	show_list(L2);
+	
+	cout<<endl<<"Ordenamientos: (mayor)"<<endl;
+	ordena(L2,mayor);
+	show_list(L2);
+	
+	cout<<endl<<"Ordenamientos: (dist)"<<endl;
+	ordena(L2,distance);
+	show_list(L2);
+	
+	return 0;
+}
+
+////////////////////////////////////////////
+
+void ascendente1(list<int> &L, list<list<int>> &LL){
+list<int> sublista;
+auto it = L.begin();
+sublista.push_back(*it);
+it++;
+while(it != L.end()){
+if(*it > sublista.back()){
+sublista.push_back(*it);
+}else{
+LL.push_back(sublista);
+sublista.clear();
+sublista.push_back(*it);
+}
+it++;
+}
+LL.push_back(sublista);
+}
+
+////
+
+#include <iostream>
+#include <list>
+using namespace std;
+
+void show_list(list<int>& L){
+cout<<"( ";
+for(auto it = L.begin();it!=L.end();it++){
+cout<<*it<<" "; 
+}
+cout<<")"<<endl;
+}
+
+void ascendente1(list<int> &L, list<list<int>> &LL){
+list<int> sublista;
+auto it = L.begin();
+sublista.push_back(*it);
+it++;
+while(it != L.end()){
+if(*it > sublista.back()){
+sublista.push_back(*it);
+}else{
+LL.push_back(sublista);
+sublista.clear();
+sublista.push_back(*it);
+}
+it++;
+}
+LL.push_back(sublista);
+}
+
+int main(){
+list<int> L = {4,4,1, 2, 3, 2, 4, 7, 7, 5, 6, 8};
+
+list<list<int>> LL;
+
+ascendente1(L, LL);
+
+cout<<"Lista L: \n";
+for(auto it = LL.begin(); it != LL.end(); it++){
+show_list(*it);
+}
+
+return 0;
+}
+/////////////////////////////
+
+void ascendente1(list<int> &L, list<list<int>> &LL){
+	auto it = L.begin();
+	list<int> sub_list;
+	while(it!=L.end()){
+		if(*it<*next(it) and next(it)!=L.end()){
+			sub_list.push_back(*it);
+		}
+		else{
+			sub_list.push_back(*it);
+			LL.push_back(sub_list);
+			sub_list.clear();
+		}
+		it++;
+	}
+}
+
+

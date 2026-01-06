@@ -1,0 +1,16 @@
+bool chequeo(list<char>&z){
+stack<char> par;
+auto it = z.begin();
+while (it==z.end()) {
+if(*it == '('){
+par.push(*it);
+} 
+if(*it == ')'){
+if(par.empty())return false;
+par.pop();
+}
+it++;
+}
+if (par.empty() ) return true;
+return false;
+}

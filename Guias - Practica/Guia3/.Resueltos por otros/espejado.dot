@@ -1,0 +1,31 @@
+digraph h {
+aacca[label="1"]
+aaccb[label="8"]
+aaccd[label=" ",color="#FFFFFF"]
+aacda[label="9"]
+aacdb[label="1"]
+aacdd[label="6"]
+aadab[label=" ",color="#FFFFFF"]
+aadac[label="7"]
+aadaa[label="2"]
+aadbb[label="4"]
+aadbc[label="3"]
+aacdc[label=" ",color="#FFFFFF"]
+aaccc[label="2"]
+aadcd[label="5"]
+aadda[label="4"]
+aacca->aaccb
+aaccb->aaccd[color="#999999"]
+aaccb->aacda
+aacda->aacdb
+aacdb->aacdd
+aacdd->aadab[color="#999999"]
+aacdd->aadac
+aacdb->aadaa
+aadaa->aadbb
+aadaa->aadbc
+aacda->aacdc[color="#999999"]
+aacca->aaccc
+aaccc->aadcd
+aaccc->aadda
+}

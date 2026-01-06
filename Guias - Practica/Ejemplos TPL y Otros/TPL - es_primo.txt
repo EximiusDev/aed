@@ -1,0 +1,20 @@
+bool es_primo(int n){
+	for (int i=2;i<n;i++){
+		if (n%i==0){
+			return false;
+		}
+	}
+	return true;
+}
+
+
+
+/////////////////////////
+
+
+Dada una lista de enteros list<int>&L imprelemente una vuncion void prime_distance(list<int> &L
+que ordene la lista de manera ascendente de acuerdo a la distancia al primer numero primo de la lista
+
+obs:
+- En caso de no contener un numero primo, debe tomarse el ultimo elemento de la lista
+- La distancia dse mide con el valor absoluto de la diferencia

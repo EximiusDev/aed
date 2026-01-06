@@ -1,0 +1,71 @@
+list<int> junta(list<int> L,int n){
+	list<int>::iterator it= L.begin();
+	list<int>::iterator it2= L.begin();
+	int count=0;
+	int suma=0;
+	while(it!=L.end()){
+		If(count==n){
+			it2=L.insert(it2,suma);
+			it2++;
+			suma=0;
+			count=0;
+		}
+	else{
+		suma+=*it;
+		it++;
+		count++;
+	}
+}
+	if(count!=0){
+		it2=L.insert(it2,suma);
+		it2++;
+	}
+	L.erase(it2,L.end());}
+
+
+///////////////////////////////////
+
+
+void junta(list<int> &L, int c) {
+auto it = L.begin();
+auto it2 = L.begin();
+int sum = 0;
+int i = 0;
+
+while (it != L.end()) {
+sum += *it;
+i++;
+if (i == c) {
+*it2 = sum;
+i = 0;
+sum = 0;
+it2++;
+}
+it++;
+}
+*it2 = sum;
+it2++;
+L.erase(it2, L.end());
+}
+
+
+/////////////////////////////////
+
+
+void junta(list<int> &L, int c){
+	auto it = L.begin();
+	auto it_pos = L.begin();
+	int sum=0,cont=0; 
+	while(it!=L.end()){
+		sum = sum + *it;
+		cont++;
+		it++;
+		if(cont == c or it==L.end()){
+			L.erase(it_pos,it);
+			L.insert(it, sum);
+			sum = 0;
+			cont = 0;
+			it_pos = it;
+		}
+	}
+}

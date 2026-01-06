@@ -1,0 +1,112 @@
+Martinez, Agustín Nicolás 19:56
+bool estaEnCapasAnteriores(map<int, list<int>>& D, int nodo){
+	for(auto &capa : D){
+		if (find(capa.second.begin(), capa.second.end(), nodo) != capa.second.end()) {
+			return true;  
+		}
+	}
+	return false;  
+}
+
+
+
+
+void distancia(graph &G,map<int,list<int>>&D,int nodo, int n){
+	//incorporo nodo a D (si no esta en las capas n-1 y n-2)
+	//recursion en los vecinos de nodo
+	//for vecino:G[nodo]
+		//distancia(G,D,vecino,n+1)
+	
+	if (estaEnCapasAnteriores(D, nodo)){
+		return;
+	}
+	
+	D[n].push_back(nodo);
+	
+	for (int vecino : G[nodo]) {
+		if (!estaEnCapasAnteriores(D, vecino)) {
+			distancia(G, D, vecino, n + 1);
+		}
+	}
+	
+}
+
+//////////////////////
+
+Martinez, Agustín Nicolás 19:58
+cout << "Capas de distancia desde el nodo 0:" << endl;
+	for (auto& capa : D) {
+		cout << "Distancia " << capa.first << ": ";
+		for (int nodo : capa.second) {
+			cout << nodo << " ";
+		}
+		cout << endl;
+	}
+
+
+//////////////////////////////////
+
+
+Martin Guzman 20:05
+void distancia_1(graph G, graph &D, int nodo, int dist){
+if(dist==0){
+D[dist].push_back(nodo);
+for (auto &vecino:G[nodo]){
+distancia_1(G,D,vecino,dist+1);
+}
+}
+else if(dist==1){
+D[dist].push_back(nodo);
+for (auto &vecino:G[nodo]){
+if(vecino!= *(D[0].begin())){
+distancia_1(G,D,vecino,dist+1);
+}
+}
+}
+else{
+for (auto &vecino:G[nodo]){
+if(
+(find(D[dist-1].begin(),D[dist-1].end(),vecino))==D[dist-1].end() && 
+(find(D[dist-2].begin(),D[dist-2].end(),vecino))==D[dist-2].end()){
+D[dist].push_back(vecino);
+}
+}
+}
+}
+
+map<int, list<int>> distancia(graph G, int nodo_inicial){
+graph d;
+int dist=0;
+distancia_1(G,d,nodo_inicial,dist);
+return d;
+}
+
+
+//////////////////////////////
+Martín Mitchell 20:07
+void distancia(graph &G, graph &D, int nodo, int dist) {
+	
+	if (dist < 2) {
+		D[dist].push_back(nodo);
+		for (auto &vecino : G[nodo]) {
+			distancia(G,D,vecino,dist+1);
+		}
+		
+	} else if (find(D[dist-1].begin(),D[dist-1].end(),nodo) == D[dist-1].end() && find(D[dist-2].begin(),D[dist-2].end(),nodo) == D[dist-2].end()) {
+		D[dist].push_back(nodo);
+		for (auto &vecino : G[nodo]) {
+			distancia(G,D,vecino,dist+1);
+		}
+		
+	}
+	
+}
+
+map<int,list<int>> distancia_wrapp(graph G, int nodo_ini) {
+	
+	graph D;
+	int dist = 0;
+	distancia(G,D,nodo_ini,dist);
+	
+	return D;
+}

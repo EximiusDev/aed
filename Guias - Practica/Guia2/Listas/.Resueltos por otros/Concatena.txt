@@ -1,0 +1,12 @@
+// Concatena
+
+//c
+list<int> concatenaLLsplice(list<list<int>> &listaLL){
+    list<int>l_final;
+    for (auto &&x : listaLL){
+        list<int>aux=x;///meto en aux cada lista de la LL
+        l_final.splice(l_final.end(),x,x.begin(),x.end());
+        
+    }
+    return l_final;
+}

@@ -1,0 +1,95 @@
+void reemplaza(list<int> &L, list<int>& SEQ, list<int> &REEMP){		
+	
+	auto it1=L.begin();
+	auto it2=SEQ.begin();
+	int cont=0;
+	int sec=0;
+	while(it1 != L.end()){
+		auto primero = L.begin();
+		auto ultimo = L.begin();
+		if(*it1 == *it2){
+			cont++;
+			it2++;
+			primero = it1;
+			if(cont==SEQ.size()){
+				ultimo = it1;
+				L.erase(primero,ultimo);
+				L.insert(prev(primero),REEMP.begin(),REEMP.end());
+				sec++;
+			}
+		}
+		it1++;
+	}
+}
+
+//////////////////////////////////////////
+
+#include <iostream>
+#include <list>
+using namespace std;
+
+void show_list(list<int> &L)
+{
+	for (auto x : L)
+	{
+		cout << x <<", ";
+	}
+	cout << endl;
+}void reemplaza(list<int> &L, list<int> &SEQ, list<int> &REEMP){
+	for(auto it = L.begin(); it!=L.end(); it++){
+		if(*it== *(SEQ.begin())){
+			auto it_seq = ++(SEQ.begin());
+			auto it_aux = ++it;
+			while(*it_aux == *it_seq and it_seq!=SEQ.end()){
+				it_aux++;
+				it_seq++;
+			}
+			if(it_seq==SEQ.end()){
+				it_aux=it;
+				it++;
+				L.erase(it_aux,next(it,SEQ.size()-1));
+				L.insert(--it,REEMP.begin(),REEMP.end());
+			}
+		}
+		
+	}
+	
+	
+}
+
+
+
+int main(int argc, char *argv[]) {
+	
+	list<int> L = {4,2,6,1,3,7,3,6,7,3,2,1,3,8,0,5,8,1};
+	list<int> A = {3,2,1};
+	list<int> B = {0,0,0,4};
+	show_list(L);
+	reemplaza(L,A,B);
+	show_list(L);
+	
+	return 0;
+}
+
+/////////////////////////////////////////////////////
+
+void reemplaza(list<int> &L, list<int>& SEQ,list<int> &REEMP){
+	auto it = L.begin();
+	while(it!=L.end()){
+		if(*it==*SEQ.begin()){
+			int cont=1;
+			auto it_ini = it;
+			for(auto it_seq = next(SEQ.begin()); (it_seq!=SEQ.end() and it!=L.end()); it_seq++){
+				it++;
+				if(*it==*it_seq) cont++;
+			}
+			if(cont==SEQ.size()){
+				it++;
+				L.erase(it_ini,it);
+				L.insert(it,REEMP.begin(), REEMP.end());
+			}
+			else it = it_ini;
+		}
+		it++;
+	}
+}

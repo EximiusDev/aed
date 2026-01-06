@@ -1,0 +1,112 @@
+#include <iostream>
+#include <algorithm>
+#include <list>
+using namespace std;
+void selection_sort(list<int>& L) {
+	/// Iterador que marca el inicio del contenedor no ordenado
+	for (auto it1 = L.begin(); it1 != L.end(); ++it1) {
+		/// Encuentra el menor elemento en el contenedor no ordenado
+		auto min_it = it1;
+		for (auto it2 = next(it1); it2 != L.end(); ++it2) {
+			if (*it2 < *min_it) {
+				min_it = it2;
+			}
+		}
+		
+		/// Intercambia el primer elemento del contenedor no ordenado con el menor elemento encontrado
+		if (min_it != it1) {
+			iter_swap(it1, min_it);
+		}
+	}
+}
+
+
+////////////////////////
+
+
+/*
+Valentin Aguilar  a  Todos 7:44 PM
+hola profe como se copia un iterador?
+next(it)--; es válido?
+
+Kevin Caceres  a  Todos 7:45 PM
+creo que no por que es siguiente next
+
+Valentin Aguilar  a  Todos 7:45 PM
+o sea el operador = lo copia
+ok
+gracias
+
+Valentino Alegro  a  Todos 7:46 PM
+void selection_sort(list<int> &L){
+	auto it = L.begin();
+	
+	while(it!=L.end()){
+	//buscar min element
+	auto min=min_element(it,L.end());
+	
+	//usar swap()
+	swap(*it, *min);
+	it++;
+	}
+}
+
+Valentin Aguilar  a  Todos 7:49 PM
+A mi no me ordena el 5 y el 6
+
+Gonzalez kapp Martin  a  Todos 7:50 PM
+void selection_sort(list<int> &L) 
+{	
+	auto it =L.begin();
+	auto aux =L.begin();
+	auto s =L.begin();
+	while(s!=L.end()){
+		it=s;
+		aux=s;
+		while(it!=L.end()){
+			if(*it<=*aux){
+				aux=it;
+			}
+			it++;
+		}
+		iter_swap(aux,s);
+		s++;
+	}
+	
+}
+
+Valentin Aguilar  a  Todos 7:53 PM
+No
+Te paso si querés
+void selection_sort(list<int> &L){
+	
+	auto it_1 = L.begin();
+	auto it_2 = L.begin();
+	auto it_3 = L.begin();
+	while(it_3 != L.end()++){
+		
+		int m = *it_2;
+		
+		while (it_2 != L.end()++){
+			
+			if (*it_2 < m){
+				m = *it_2;
+				it_1 = it_2;
+				
+			}
+			it_2++;
+		}
+		int aux = *it_3;
+		//*it_3 = *it_1; 
+		//*it_1 = aux;
+		if (it_1 != it_3){
+			iter_swap(it_1, it_3);
+		}
+		it_3++;
+		it_2 = it_3;
+	}
+
+}
+Usé esta lista
+8};
+*/

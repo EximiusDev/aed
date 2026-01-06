@@ -1,0 +1,15 @@
+digraph h {
+aaaab[label="1"]
+aaaac[label="2"]
+aaaba[label="3"]
+aaabb[label="4"]
+aaaad[label="6"]
+aaacc[label=" ",color="#FFFFFF"]
+aaacd[label="7"]
+aaaab->aaaac
+aaaac->aaaba
+aaaac->aaabb
+aaaab->aaaad
+aaaad->aaacc[color="#999999"]
+aaaad->aaacd
+}

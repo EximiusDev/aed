@@ -1,0 +1,54 @@
+list<int> max_sublist(list<int> &L) {
+list<int> Lmax;
+int max = -999999;
+for (auto i = L.begin(); i != L.end(); i++) {
+if(*i>0){
+int sum = 0;
+list<int> Ltemp;
+for (auto j = i; j != L.end(); j++) {
+sum += *j;
+Ltemp.push_back(*j);
+if (sum > max) {
+max = sum;
+Lmax = Ltemp;
+}
+}
+}
+}
+return Lmax;
+}
+
+
+
+////////////////////////
+
+
+
+list<int> max_sublist(list<int> &L){
+	auto itL = L.begin();
+	auto itR = L.begin();
+	auto itL_max = L.begin();
+	auto itR_max = L.begin();
+	int max_sum = -99999;
+	while (itL != L.end()){
+		itR = itL;
+		if (*itL < 0){itL++;}else{
+			if (*itR < 0){itR++;}else{
+			while (itR != L.end()){
+				int parcial = sumlist(itL,itR);
+				if (parcial > max_sum){
+					max_sum = parcial;
+					itL_max = itL;
+					itR_max = itR;
+				}
+				itR++;
+				}
+			}
+			itL++;
+		}
+		;
+	}
+	list<int> L2;
+	L2.splice(L2.begin(),L,itL_max,itR_max);
+	return L2;
+}

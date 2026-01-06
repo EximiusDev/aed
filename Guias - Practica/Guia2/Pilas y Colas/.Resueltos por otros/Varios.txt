@@ -1,0 +1,54 @@
+for(int j=0;j<2;j++) {
+		if(!S.empty()){
+			S.pop();
+		}
+	}
+	S.push(i);
+
+
+///////////////////////
+
+
+void varios_d(stack<int> &S, int i) {
+		while(!S.empty()) {
+			S.pop();
+		}
+		S.push(i);
+	}
+
+/////////////////////////
+
+void varios_e(stack<int> &S, int i) {
+		stack<int> Saux;
+		
+		while(!S.empty()) {
+			Saux.push(S.top());
+			S.pop();
+		}
+		
+		S.push(i);
+		
+		while(!Saux.empty()) {
+			S.push(Saux.top());
+			Saux.pop();
+		}
+	}
+
+
+/////////////////////////////
+
+void b_prima(stack<int> &S, int i){
+int aux = S.top();
+S.pop();
+S.pop();
+S.push(i);
+S.push(aux);
+}
+
+//////////////////////////
+void c_prima(stack<int> &S, int i, int n){	
+	for (int j=0; j<n; j++){
+		S.pop();
+	}
+	S.push(i);
+}

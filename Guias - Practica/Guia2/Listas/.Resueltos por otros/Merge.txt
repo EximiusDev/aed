@@ -1,0 +1,66 @@
+void merge(list<int>&L1,list<int>&L2,list<int>&L){
+	int auxmay =0;
+	auto it2=L2.begin();
+	for( auto it=L1.begin(); it!=L1.end(); it++ ) { 
+		if(*it>*it2){
+			L.push_back(*it2);
+			L.push_back(*it);
+			
+		}else{
+			L.push_back(*it);
+			L.push_back(*it2);
+				
+		}
+		if(it2!=L2.end()){
+			it2++;
+		}
+		
+		
+	}
+	
+}
+
+
+//////////////////////////////////////////
+
+
+auto it1 = L1.begin();
+	auto it2 = L2.begin();
+	while(it1!=L1.end() and it2!=L2.end()){
+		if(*it1<=*it2){
+			L.push_back(*it1);
+			it1++;
+		}
+		else if(*it2<*it1){
+			L.push_back(*it2);
+			it2++;
+		}
+	}
+	L.insert(L.end(),it1,L1.end());
+	L.insert(L.end(),it2,L2.end());
+
+
+//////////////////////////////////////
+
+
+void merge(list<int> &L1, list<int> &L2, list<int>& L) { //sin sort
+	auto it1 = L1.begin();
+	auto it2 = L2.begin();
+	while (it1!=L1.end() and it2!=L2.end()){
+		if(*it1>*it2){
+			L.push_back(*it2);
+			it2++;
+		}else{
+			L.push_back(*it1);
+			it1++;
+		}
+	}
+	while (it1!=L1.end()){
+		L.push_back(*it1);
+		it1++;
+	}
+	while (it2!=L2.end()){
+		L.push_back(*it2);
+		it2++;
+}	
+}

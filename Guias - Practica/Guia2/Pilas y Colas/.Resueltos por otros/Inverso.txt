@@ -1,0 +1,45 @@
+bool inverso(list<char> z){
+	stack<char> p;
+	queue<char> c;
+	for(auto it = z.begin() ; it != z.end(); ++it){
+		p.push(*it);
+		c.push(*it);
+	}
+	while(!p.empty()){
+		if(p.top() == c.front()){
+			p.pop();
+			c.pop();
+		}else{
+			return false;
+		}
+	}
+	return true;
+}
+
+//////////////////
+
+bool inverso(list<char>&z){
+	stack<char>pila;
+	deque<char>cola;
+	auto it = z.begin();
+	for (int i=0;i>z.size();i++){
+		pila.push(*it);
+		it++;
+	}
+	it = z.begin();
+	for (int i=0;i>z.size();i++){
+		cola.push_back(*it);
+		it++;
+	}
+	auto itcola = cola.begin();
+	
+	while(itcola!=cola.end()){
+	if(pila.top()!=*itcola){
+		return false;
+	}else{
+		pila.pop(); itcola++;
+	}
+	
+	}
+	return true;
+}

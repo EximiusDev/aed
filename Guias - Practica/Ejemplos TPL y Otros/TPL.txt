@@ -1,0 +1,24 @@
+int sumatoriaS(stack<int> S){
+int aux=0;
+while(!S.empty()){
+aux+=S.top();
+S.pop();
+}
+return aux;
+}
+
+int cuenta_vueltas(list<int> &L,stack<int> &S){
+int ss=sumatoriaS(S);
+int vueltas=0, suma=0;
+auto it = L.begin();
+
+while(suma<=ss){
+if(it==L.end()){
+it=L.begin();
+vueltas++;
+}
+suma+=*it;
+it++;
+}
+return vueltas;
+}

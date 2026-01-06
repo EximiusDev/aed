@@ -1,0 +1,11 @@
+digraph h {
+aaaab[label="."]
+aaaac[label="A"]
+aaaad[label="."]
+aaabc[label="T"]
+aaabd[label="Q"]
+aaaab->aaaac
+aaaab->aaaad
+aaaad->aaabc
+aaaad->aaabd
+}

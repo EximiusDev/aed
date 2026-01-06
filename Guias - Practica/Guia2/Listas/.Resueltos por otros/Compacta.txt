@@ -1,0 +1,83 @@
+void compacta(list<int> &L,list<int> &S){
+	auto it_S = S.begin();
+	auto it_L = L.begin();
+	while(it_L!=L.end() and it_S!=S.end()){
+		if(*it_S>0){
+			int suma = 0;
+			for(int i=0; i<*it_S and it_L!=L.end(); i++){
+				suma = suma + *it_L;
+				it_L = L.erase(it_L);
+			}
+			it_S = S.erase(it_S);
+			it_L = L.insert(it_L,suma); 
+			it_L++; //Estas dos lineas se pueden reemplazar por insert(it_L,suma) dado que el iterador it_L ya apunta a donde queremos 
+		}
+		else{
+			++it_S;
+		}
+	}
+}
+
+////////////////////
+
+
+void compacta(list<int> &L,list<int> &S){
+	auto itL=L.begin();
+	auto itS=S.begin();
+	
+	while(!L.empty()){
+		if(*itS>0){
+			int suma=0;
+			for(int i=0;i<*itS;i++){
+				suma+=*itS;
+				itL=L.erase(itL);
+			}
+			L.push_front(suma);
+			itL++;
+		}else{
+			itS++;
+		}
+	}
+}
+
+///////////////////////////////
+
+void compacta(list<int> &L, list<int> &S) {
+auto it = S.begin();
+while(it!=S.end() and !L.empty()){
+int n = *it;
+if(n>0){
+int suma = 0;
+for(int i=0; i<n; i++){
+suma += L.front();
+L.pop_front();
+}
+L.push_front(suma);
+}
+it++;
+}
+}
+
+////////////////////////
+
+
+void compacta(list<int> &L,list<int> &S){
+	int counter = 0;
+	for (auto it = S.begin(); it!=S.end(); ++it){
+		auto it_L = next(L.begin(), counter);
+		int n = 0;
+		for (int j = 0; j<*it; ++j){
+			n += *it_L;
+			it_L++;
+			if (it_L == L.end()){
+				it = S.end();
+				break;
+			}
+		}
+		if (it != S.end()){
+			L.erase(next(L.begin(), counter), it_L);
+			L.insert(next(L.begin(), counter), n);
+		}
+		counter++;
+	}
+}

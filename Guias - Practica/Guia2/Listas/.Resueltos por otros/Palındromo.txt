@@ -1,0 +1,95 @@
+bool is_palindromo(char* S){
+	list<char> L = string_to_list(S);
+	auto it = L.begin();
+	auto it_reverse = prev(L.end());
+	while(it!=it_reverse and it_reverse!=prev(it)){
+		if(*it==*it_reverse){
+			it++;
+			it_reverse--;
+		}
+		else {
+			return false;
+		}
+	}
+	return true;
+}
+
+
+
+/////////////////////////////
+
+
+bool is_palindromo(char* S){
+	list<char>L;
+	for(int i=0;i<strlen(S);i++){
+		if(S[i]!=' '){
+			L.push_back(S[i]);
+		}
+	}
+	list<char>L_alrevez=L;
+	L_alrevez.reverse();
+	if(L==L_alrevez){true;} //o return L==L_alrevez;
+}
+
+
+//////////////////////////////
+
+bool is_palindromo (char * S) {
+	list<char> l = string_to_list(S);
+	list<char>::iterator it_b = l.begin();
+	list<char>::iterator it_e = prev(l.end());
+	int iterations = (l.size() % 2 == 0) ? l.size()/2 : int(l.size()/2);
+	for (int i = 0; i<iterations; ++i){
+		if (*it_b != *it_e){
+			cout<<*it_b<<endl;
+			cout<<*it_e<<endl;
+			return false;
+		}
+		
+		it_b++;
+		it_e--;
+	}
+	return true;
+}
+
+///////////////////////
+
+bool is_palindromo (char * S) {
+		list<char>L = string_to_list(S);
+		list<char>L1;
+		list<char>L2;
+		auto it1 = L.begin();
+		cout<<"Tamaño: "<<L.size()<<endl;
+		
+		if (L.size()%2==0){
+			advance(it1,L.size()/2);
+			L1.insert(L1.begin(),L.begin(),it1);
+			L2.insert(L2.begin(),it1++,L.end());
+		}
+		if (L.size()%2!=0){
+			advance(it1,L.size()/2);
+			L1.insert(L1.begin(),L.begin(),it1++);
+			L2.insert(L2.begin(),it1,L.end());
+		}
+		L2.reverse();
+		return L1==L2;
+		
+	}
+
+//////////
+
+bool is_palindromo(char* S){
+	list<char>L;
+	L=string_to_list(S);
+	auto it1 =L.begin();
+	auto it2 = L.rbegin();
+	for(int i=0;i<L.size();i++)
+	{
+		if(*it1==*it2)
+		{
+			it1++;
+			it2++;
+		}else{return false;}
+	}
+	return true;
+}

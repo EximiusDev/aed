@@ -1,0 +1,43 @@
+int DNI=36816455;
+este era el dni ajsjsaj
+si abris el dni.json te da los dni validos del año ese del tpl 
+
+Kilibarda Conrado  to  Everyone 19:20
+bool divisblepor3(int n){
+  if(n%3 == 0) return true;
+  else return false;
+}
+
+    void three_search(list<int> &L,stack<int> &P){
+      
+      auto it= L.begin();
+      while(it != L.end()){
+        if(!divisblepor3(*it)) it = L.erase(it);
+        ++it;
+      }
+      it= L.begin();
+      
+      while(!L.empty()){
+        auto it= L.begin();
+        auto it2 = next(it);
+        while(it2 != L.end()){
+          if(*it2 > *it) it = it2; 
+          ++it2;
+        }
+        P.push(*it);
+        L.erase(it);
+      }  
+    }
+
+Maximo Vitacolonna 19:23 (Edited)
+void three_search(list<int> &l,stack<int> &s){
+  l.sort();
+  l.reverse();
+  auto it = l.begin();
+  while(it!=l.end()){
+    if(div3(*it)) s.push(*it);
+    it++;
+  }
+}
+
+Esto es valido? Paso todos los test

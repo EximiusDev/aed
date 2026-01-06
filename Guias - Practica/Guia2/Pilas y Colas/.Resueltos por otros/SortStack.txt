@@ -1,0 +1,49 @@
+void sortStack(list<int> &L){
+	stack<int> p;
+	list<int>::iterator it1,it2;
+	
+
+	while(!L.empty()){
+		it1 = L.begin();
+		it2 = next(it1);
+		while(it2 != L.end()){
+			if(*it2 < *it1){
+				it1 = it2;
+			}
+			++it2;
+		}
+		p.push(*it1);
+		it1 = L.erase(it1);
+		it2 = next(it1);
+	}
+	while(!p.empty()){
+		L.push_front(p.top());
+		p.pop();
+	}
+	
+}
+
+////////////////////////////////
+
+
+void sort(list<int> &L){
+	stack<int> S;
+
+	while(!L.empty()){
+		auto it = L.begin();
+		auto it_save = it;
+		while(it!=L.end()){
+			if(*it<*it_save){
+				it_save = it;
+			}
+			it++;
+		}
+		S.push(*it_save);
+		L.erase(it_save);
+	}
+	
+	while(!S.empty()){
+		L.push_back(S.top());
+		S.pop();
+	}
+}
